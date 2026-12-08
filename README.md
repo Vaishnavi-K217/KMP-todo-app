@@ -167,11 +167,17 @@ storage on the device.
 
 ### Where the data is stored
 
-```
-C:\Users\<your-username>\.kmp-todo-app\todos.db
-```
+| Platform | Location |
+|---|---|
+| Desktop (Windows) | `C:\Users\<your-username>\.kmp-todo-app\todos.db` |
+| Android | App's private storage on the device (`todos.db`) |
 
-The file lives in the user's home folder, outside the project, so personal todos are never committed to Git. Deleting this file while the app is closed resets the app to an empty list.
+On Desktop, the file lives in the user's home folder, outside the project, so
+personal todos are never committed to Git. Deleting this file while the app
+is closed resets the app to an empty list.
+
+On Android, the database is in the app's private storage and can't be browsed
+from a PC. Uninstalling the app or clearing its data deletes the todos.
 
 ### Why plain JDBC?
 
